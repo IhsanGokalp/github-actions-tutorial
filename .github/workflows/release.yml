@@ -35,3 +35,11 @@ jobs:
         with:
           name: demo-app-jar
           path: target/*.jar
+      # Fail if tests fail, fail if packaging fails
+      - name: Run tests
+        run: mvn -B test
+        # Output version number to logs
+      - name: Show Git tag version
+        run: echo "Version: $GITHUB_REF_NAME"
+
+
